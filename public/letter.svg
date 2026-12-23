@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="284" viewBox="0 0 344 284" fill="none">
+  <g stroke="#12344d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24 111 164 16q8-6 16 0l140 95v150H24Z" fill="#b9cfd9"/>
+    <g transform="rotate(-7 172 128)">
+      <rect x="57" y="46" width="230" height="165" rx="4" fill="#fffdfa"/>
+      <path d="M82 88h47m-47 15h83m-83 15h64" opacity=".55"/>
+      <g stroke="#a94f36" transform="rotate(18 235 95)">
+        <circle cx="235" cy="95" r="31"/>
+        <circle cx="235" cy="95" r="25" stroke-dasharray="1 4"/>
+        <text x="235" y="102" text-anchor="middle" fill="#a94f36" stroke="none" font-family="Georgia, serif" font-size="21">PR</text>
+        <path d="M166 90q9-5 18 0t18 0m-36 8q9-5 18 0t18 0m-36 8q9-5 18 0t18 0"/>
+      </g>
+    </g>
+    <path d="M24 111 172 208 320 111v144q0 6-6 6H30q-6 0-6-6Z" fill="#dfe9ed"/>
+    <path d="m27 259 137-91q8-5 16 0l137 91" fill="#dfe9ed"/>
+  </g>
+</svg>

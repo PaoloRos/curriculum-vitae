@@ -15,6 +15,9 @@ labels:
   nationality: Staatsangehörigkeit
   mother_tongue: Muttersprache
   email: E-Mail
+  view_email: E-Mail-Adresse anzeigen
+  email_title: Kontakt per E-Mail
+  email_note: Wenn Sie mich im Internet oder über soziale Medien gefunden haben, können Sie mir hier schreiben.
   last_updated: "Letzte Aktualisierung: {date}"
   more_info: "Besuchen Sie die {link}, um weitere Informationen zu erhalten."
   site_link: Website

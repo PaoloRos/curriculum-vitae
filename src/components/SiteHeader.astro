@@ -1,12 +1,12 @@
 ---
 import type { CvContent, Locale, SiteContent } from "../lib/content";
-import { routes } from "../lib/routes";
+import { routes, type PageKind } from "../lib/routes";
 
 interface Props {
   locale: Locale;
   cv: CvContent;
   site: SiteContent;
-  pageKind: "cv" | "annexes";
+  pageKind: PageKind;
 }
 
 const { locale, cv, site, pageKind } = Astro.props;

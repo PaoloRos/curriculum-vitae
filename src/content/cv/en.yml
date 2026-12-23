@@ -15,6 +15,9 @@ labels:
   nationality: Nationality
   mother_tongue: Native language
   email: Email
+  view_email: View email address
+  email_title: Get in touch
+  email_note: If you found me online or on social media, you can reach me at this address.
   last_updated: "Last updated: {date}"
   more_info: "Visit the {link} for more information."
   site_link: website

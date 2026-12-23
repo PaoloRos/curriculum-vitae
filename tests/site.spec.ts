@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { loadSite } from "../src/lib/content";
+import { loadCv, loadSite } from "../src/lib/content";
 
 const site = loadSite();
 const expectedSectionIds = ["istruzione", "esperienze-lavorative", "progetti-formativi", "volontariato", "sport", "corsi", "competenze"];
@@ -10,7 +10,7 @@ const mainPages = [
   { route: `${basePath}/`, lang: "it", heading: "Paolo Rossi", annexes: `${basePath}/annessi/`, location: "Merano e Trento, Italia", moreInfo: "Visita il sito per maggiori informazioni." },
   { route: `${basePath}/en/`, lang: "en", heading: "Paolo Rossi", annexes: `${basePath}/en/appendices/`, location: "Merano and Trento, Italy", moreInfo: "Visit the website for more information." },
   { route: `${basePath}/de/`, lang: "de", heading: "Paolo Rossi", annexes: `${basePath}/de/anhaenge/`, location: "Meran und Trient, Italien", moreInfo: "Besuchen Sie die Website, um weitere Informationen zu erhalten." }
-];
+] as const;
 
 const annexPages = [
   { route: `${basePath}/annessi/`, lang: "it", heading: "Annessi" },
@@ -29,6 +29,9 @@ for (const pageCase of [...mainPages, ...annexPages]) {
 }
 
 for (const pageCase of mainPages) {
+  const { labels } = loadCv(pageCase.lang);
+  const emailPage = `${pageCase.route}email/`;
+
   test(`${pageCase.lang} curriculum has complete navigation and no serious accessibility issues`, async ({ page }) => {
     await page.goto(pageCase.route);
     await expect(page.locator(".section-index a")).toHaveCount(7);
@@ -68,11 +71,10 @@ for (const pageCase of mainPages) {
     await expect(page.locator(".identity-details dt")).toHaveCount(4);
     const contacts = page.locator(".identity-contacts");
     await expect(contacts.getByRole("link")).toHaveCount(3);
-    const email = contacts.locator('a[href^="mailto:"]');
-    await expect(email).toHaveCSS("white-space", "nowrap");
-    await expect(email).toHaveText(site.email);
-    await expect(email).toHaveAttribute("href", `mailto:${site.email}`);
+    const email = contacts.getByRole("link", { name: labels.view_email });
+    await expect(email).toHaveAttribute("href", emailPage);
     await expect(email.locator(`img[src="${basePath}/mail.svg"]`)).toBeVisible();
+    await expect(contacts.getByText(site.email)).toBeHidden();
     const github = contacts.getByRole("link", { name: /GitHub/ });
     await expect(github).toHaveAttribute("href", site.github_url);
     await expect(github).toHaveText(site.github_username);
@@ -87,6 +89,38 @@ for (const pageCase of mainPages) {
     }
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('.print-footer a[href="https://paoloros.github.io/curriculum-vitae/"]')).toHaveCount(1);
+
+    await page.emulateMedia({ media: "print" });
+    const printedEmail = contacts.getByRole("link", { name: site.email });
+    await expect(printedEmail).toBeVisible();
+    await expect(printedEmail).toHaveAttribute("href", `mailto:${site.email}`);
+    await expect(printedEmail).toHaveCSS("white-space", "nowrap");
+    await expect(contacts.getByRole("link")).toHaveCount(3);
+    await expect(page.getByText(labels.email_note)).toHaveCount(0);
+  });
+
+  test(`${pageCase.lang} email icon opens a localized page and returns to contacts`, async ({ page }) => {
+    await page.goto(pageCase.route);
+    const icon = page.getByRole("link", { name: labels.view_email });
+    await icon.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(emailPage);
+    await expect(page.locator("html")).toHaveAttribute("lang", pageCase.lang);
+    await expect(page.getByRole("heading", { name: labels.email_title, level: 1 })).toBeVisible();
+    await expect(page.getByText(labels.email_note)).toBeVisible();
+    await expect(page.getByRole("link", { name: site.email })).toHaveAttribute("href", `mailto:${site.email}`);
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    for (const target of mainPages) {
+      await expect(page.locator(`.language-switcher a[lang="${target.lang}"]`)).toHaveAttribute("href", `${target.route}email/`);
+    }
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.filter((violation) => ["serious", "critical"].includes(violation.impact ?? ""))).toEqual([]);
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    await page.getByRole("link", { name: labels.back_to_cv }).click();
+    await expect(page).toHaveURL(`${pageCase.route}#contacts`);
   });
 
   test(`${pageCase.lang} MASSMa project links to the post, photos and certificates`, async ({ page }) => {

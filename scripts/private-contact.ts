@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import YAML from "yaml";
 import { z } from "zod";
 
@@ -8,6 +9,16 @@ import { z } from "zod";
 export const privateDir = path.join(process.cwd(), "private");
 export const privateContactFile = path.join(privateDir, "contact.yml");
 export const privatePdfDir = path.join(privateDir, "pdf");
+
+export function privateEmail(args: string[], defaultEmail: string): string {
+  const { values } = parseArgs({ args, options: { email: { type: "string", multiple: true } } });
+  if (!values.email) return defaultEmail;
+  const email = z.email().safeParse(values.email[0].trim());
+  if (values.email.length !== 1 || !email.success) {
+    throw new Error("Specifica un solo indirizzo valido con npm run pdf:private -- --email nome@example.com");
+  }
+  return email.data;
+}
 
 const privateContactSchema = z.object({
   telephone: z.string()

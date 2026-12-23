@@ -23,6 +23,8 @@ Ogni modifica sostanziale deve essere riportata in tutti e tre i file. Gli ident
 
 I dati comuni sono in `src/content/site.yml` e comprendono nome, email, profili GitHub e LinkedIn, anno di nascita, data dell’ultimo aggiornamento, fotografia e indirizzo del sito. Per cambiare il profilo GitHub, aggiorna insieme `github_url` e `github_username`. Per il profilo LinkedIn, modifica `linkedin_url`. Il link al post su MASSMa resta in `links.massma-linkedin`.
 
+La busta nel CV online apre la pagina email nella lingua corrente. Puoi modificare il titolo, la nota e il nome accessibile dell’icona in `labels.email_title`, `labels.email_note` e `labels.view_email` nei tre file del CV. La nota compare solo nella pagina web. Nei PDF pubblici e privati trovi direttamente l’indirizzo cliccabile.
+
 ## 3. Esempio di modifica
 
 Una voce è strutturata così:
@@ -125,14 +127,21 @@ Ogni volta che vuoi i PDF aggiornati, esegui:
 npm run pdf:private
 ```
 
-Il comando ricompila il sito e crea `private/pdf/Paolo-Rossi-CV-it.pdf`, `-en.pdf` e `-de.pdf`, con il numero nel riquadro dei dati personali come link cliccabile. Il numero viene aggiunto solo alla pagina aperta dal browser automatico durante la stampa, quindi non entra mai in `dist/`.
+Per impostazione predefinita i PDF usano l’email in `src/content/site.yml`. Per usare un altro indirizzo solo per questa esecuzione, inseriscilo dopo `--email`. Mantieni il primo `--` per passare l’opzione allo script.
+
+```sh
+npm run pdf:private -- --email nome@example.com
+```
+
+Il comando ricompila il sito in `tmp/private-site/` e aggiunge il telefono e l’eventuale email alternativa solo nella pagina aperta dal browser durante la stampa. Lascia intatti `dist/` e i file YAML. Dopo i controlli sostituisce le tre versioni in `private/pdf/` con i nomi `Paolo-Rossi-CV-it.pdf`, `Paolo-Rossi-CV-en.pdf` e `Paolo-Rossi-CV-de.pdf`. Per ripristinare l’email predefinita, esegui di nuovo `npm run pdf:private` senza opzioni.
 
 Il comando si interrompe se:
 
 - `private/contact.yml` manca o il numero non è valido;
+- l’email fornita non è valida, manca dopo `--email` o compare più di una volta;
 - la cartella `private/` non risulta ignorata da Git;
 - i contatti non stanno più su una sola riga;
-- un PDF supera le due pagine, oppure non mostra il numero esattamente una volta come link;
+- un PDF supera le due pagine o non mostra esattamente una volta ciascun contatto email e telefonico con il collegamento corretto;
 - il numero compare in un file pubblicabile.
 
 L’ultimo controllo è `npm run check:private-leak`, eseguito anche da `npm run check` e `npm run build`. Cerca le ultime otto cifre del numero, con qualsiasi separatore, nei file tracciati da Git, in quelli nuovi non ignorati e in `dist/`, compreso il testo dei PDF. In GitHub Actions `private/contact.yml` non esiste e il controllo viene saltato.

@@ -17,6 +17,9 @@ L’anteprima di sviluppo è disponibile normalmente su `http://localhost:4321/c
 - `npm run build`: genera il sito e i tre PDF nella cartella ignorata `dist/`, poi controlla automaticamente percorsi e collegamenti prodotti.
 - `npm run preview`: mostra localmente il risultato di produzione.
 - `npm run pdf:private`: genera, solo sul tuo computer, i tre PDF con il numero di telefono in `private/pdf/`.
+- `npm run pdf:private -- --email nome@example.com` usa un indirizzo diverso solo per questa generazione dei tre PDF privati.
+
+Sul sito, la busta nella griglia dei contatti apre una pagina con l’indirizzo email e una breve nota nella lingua del CV. Nei PDF l’indirizzo resta visibile e cliccabile, senza la nota.
 
 Le istruzioni complete per modificare, verificare, rigenerare e pubblicare il sito sono in [MANUTENZIONE.md](MANUTENZIONE.md).
 

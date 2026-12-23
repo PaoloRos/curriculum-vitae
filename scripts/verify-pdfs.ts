@@ -20,6 +20,7 @@ for (const [locale, fileName] of Object.entries(pdfFiles) as [Locale, string][])
     throw new Error(`${fileName} does not contain a clickable site link`);
   }
   if (!normalizedText.includes(site.email)) throw new Error(`${fileName} does not display the email address`);
+  if (normalizedText.includes(all[locale].labels.email_note)) throw new Error(`${fileName} contains the web-only email note`);
   if (!normalizedText.includes(site.github_username)) throw new Error(`${fileName} does not display the GitHub username`);
   for (const contact of [`mailto:${site.email}`, site.github_url, site.linkedin_url]) {
     if (!linkTargets.some((target) => new URL(target).href === new URL(contact).href)) {
