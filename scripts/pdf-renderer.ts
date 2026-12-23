@@ -31,11 +31,11 @@ const contentTypes: Record<string, string> = {
 export type BeforePrint = (page: Page, locale: Locale) => Promise<void>;
 
 /**
- * Serves the built site from dist/ and prints each CV page to outDir.
+ * Serves the built site and prints each CV page to outDir.
  * beforePrint runs after the page is fully loaded and before printing.
  */
-export async function renderPdfs(outDir: string, beforePrint?: BeforePrint): Promise<string[]> {
-  if (!fs.existsSync(path.join(dist, "index.html"))) {
+export async function renderPdfs(outDir: string, beforePrint?: BeforePrint, siteDir = dist): Promise<string[]> {
+  if (!fs.existsSync(path.join(siteDir, "index.html"))) {
     throw new Error("The site has not been built. Run npm run build:site first.");
   }
   fs.mkdirSync(outDir, { recursive: true });
@@ -46,8 +46,8 @@ export async function renderPdfs(outDir: string, beforePrint?: BeforePrint): Pro
       ? requestPath.slice(basePath.length) || "/"
       : requestPath;
     const relative = sitePath.endsWith("/") ? `${sitePath}index.html` : sitePath;
-    const resolved = path.resolve(dist, `.${relative}`);
-    if (!resolved.startsWith(`${dist}${path.sep}`) || !fs.existsSync(resolved)) {
+    const resolved = path.resolve(siteDir, `.${relative}`);
+    if (!resolved.startsWith(`${siteDir}${path.sep}`) || !fs.existsSync(resolved)) {
       response.writeHead(404).end("Not found");
       return;
     }

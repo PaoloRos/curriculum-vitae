@@ -1,0 +1,28 @@
+---
+import type { Locale } from "../lib/content";
+import { loadCv, loadSite } from "../lib/content";
+import { routes, withBase } from "../lib/routes";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const site = loadSite();
+const cv = loadCv(locale);
+const title = `${cv.labels.email_title} — ${site.name}`;
+---
+<BaseLayout locale={locale} title={title} description={cv.labels.email_note} pageKind="email" siteUrl={site.site_url}>
+  <SiteHeader locale={locale} cv={cv} site={site} pageKind="email" />
+  <main id="contenuto" class="email-main shell">
+    <div>
+      <p class="eyebrow">{site.name}</p>
+      <h1>{cv.labels.email_title}</h1>
+      <p class="email-note">{cv.labels.email_note}</p>
+      <a class="email-address" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="back-link" href={`${routes[locale].cv}#contacts`}>← {cv.labels.back_to_cv}</a>
+    </div>
+    <img class="email-art" src={withBase("/letter.svg")} width="344" height="284" alt="" />
+  </main>
+  <SiteFooter locale={locale} cv={cv} site={site} />
+</BaseLayout>

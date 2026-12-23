@@ -1,13 +1,13 @@
 ---
 import "../styles/global.css";
 import type { Locale } from "../lib/content";
-import { routes } from "../lib/routes";
+import { routes, type PageKind } from "../lib/routes";
 
 interface Props {
   locale: Locale;
   title: string;
   description: string;
-  pageKind: "cv" | "annexes";
+  pageKind: PageKind;
   siteUrl: string;
 }
 

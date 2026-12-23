@@ -42,11 +42,14 @@ const sectionColumns = [indexedSections.slice(0, secondColumnStart), indexedSect
           <div><dt>{cv.labels.nationality}</dt><dd>{cv.identity.nationality}</dd></div>
           <div><dt>{cv.labels.mother_tongue}</dt><dd>{cv.identity.mother_tongue}</dd></div>
         </dl>
-        <dl class="identity-contacts" aria-label={cv.labels.contacts}>
+        <dl class="identity-contacts" id="contacts" aria-label={cv.labels.contacts}>
           <div class="identity-email">
             <dt>{cv.labels.email}</dt>
             <dd>
-              <a href={`mailto:${site.email}`}>
+              <a class="email-link" href={routes[locale].email} aria-label={cv.labels.view_email} title={cv.labels.view_email}>
+                <img src={withBase("/mail.svg")} width="24" height="24" alt="" />
+              </a>
+              <a class="print-email" href={`mailto:${site.email}`}>
                 <img src={withBase("/mail.svg")} width="16" height="16" alt="" />
                 <span>{site.email}</span>
               </a>

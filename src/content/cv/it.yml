@@ -15,6 +15,9 @@ labels:
   nationality: Nazionalità
   mother_tongue: Madrelingua
   email: Email
+  view_email: Mostra indirizzo email
+  email_title: Email di contatto
+  email_note: Se mi hai trovato sul web o sui social, puoi scrivermi a questo indirizzo.
   last_updated: "Ultimo aggiornamento: {date}"
   more_info: "Visita il {link} per maggiori informazioni."
   site_link: sito
