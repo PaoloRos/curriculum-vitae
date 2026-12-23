@@ -8,7 +8,8 @@ labels:
   download_pdf: Scarica il CV in PDF
   language: Lingua
   contents: Indice
-  profile: Profilo
+  profile: Dati personali
+  contacts: Contatti
   birth_year: Anno di nascita
   location: Domicilio
   nationality: Nazionalità

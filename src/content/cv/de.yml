@@ -8,7 +8,8 @@ labels:
   download_pdf: Lebenslauf als PDF herunterladen
   language: Sprache
   contents: Inhaltsverzeichnis
-  profile: Profil
+  profile: Persönliche Angaben
+  contacts: Kontakt
   birth_year: Geburtsjahr
   location: Wohnorte
   nationality: Staatsangehörigkeit

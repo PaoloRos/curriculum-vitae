@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { loadSite } from "../src/lib/content";
 
+const site = loadSite();
 const expectedSectionIds = ["istruzione", "esperienze-lavorative", "progetti-formativi", "volontariato", "sport", "corsi", "competenze"];
 const basePath = "/curriculum-vitae";
 
@@ -52,11 +54,40 @@ for (const pageCase of mainPages) {
       await page.goto(pageCase.route);
       const dimensions = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth
+        clientWidth: document.documentElement.clientWidth,
+        detailsBottom: document.querySelector(".identity-details")!.getBoundingClientRect().bottom,
+        contactsTop: document.querySelector(".identity-contacts")!.getBoundingClientRect().top
       }));
       expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+      expect(dimensions.detailsBottom).toBeLessThan(dimensions.contactsTop);
     });
   }
+
+  test(`${pageCase.lang} shows the three public contacts with their icons`, async ({ page }) => {
+    await page.goto(pageCase.route);
+    await expect(page.locator(".identity-details dt")).toHaveCount(4);
+    const contacts = page.locator(".identity-contacts");
+    await expect(contacts.getByRole("link")).toHaveCount(3);
+    const email = contacts.locator('a[href^="mailto:"]');
+    await expect(email).toHaveCSS("white-space", "nowrap");
+    await expect(email).toHaveText(site.email);
+    await expect(email).toHaveAttribute("href", `mailto:${site.email}`);
+    await expect(email.locator(`img[src="${basePath}/mail.svg"]`)).toBeVisible();
+    const github = contacts.getByRole("link", { name: /GitHub/ });
+    await expect(github).toHaveAttribute("href", site.github_url);
+    await expect(github).toHaveText(site.github_username);
+    await expect(github.locator(`img[src="${basePath}/github-mark.png"]`)).toBeVisible();
+    const linkedin = contacts.getByRole("link", { name: /LinkedIn/ });
+    await expect(linkedin).toHaveAttribute("href", site.linkedin_url);
+    await expect(linkedin).toContainText(pageCase.heading);
+    await expect(linkedin.locator(`img[src="${basePath}/linkedin-mark.svg"]`)).toBeVisible();
+    for (const link of [github, linkedin]) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('.print-footer a[href="https://paoloros.github.io/curriculum-vitae/"]')).toHaveCount(1);
+  });
 
   test(`${pageCase.lang} MASSMa project links to the post, photos and certificates`, async ({ page }) => {
     await page.goto(pageCase.route);
@@ -104,21 +135,6 @@ test("keyboard users reach the skip link first", async ({ page }) => {
   await page.goto(`${basePath}/`);
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();
-});
-
-test("published contact information contains email but no phone link", async ({ page }) => {
-  await page.goto(`${basePath}/`);
-  const emailLink = page.locator('a[href^="mailto:"]');
-  await expect(emailLink).toHaveCount(1);
-  await expect(emailLink).toHaveCSS("white-space", "nowrap");
-  const githubLink = page.locator('.identity-card a[href="https://github.com/PaoloRos"]');
-  await expect(githubLink).toHaveCount(1);
-  await expect(githubLink).toContainText("PaoloRos");
-  await expect(githubLink.locator(`img[src="${basePath}/github-mark.png"]`)).toHaveCount(1);
-  await expect(githubLink).toHaveAttribute("target", "_blank");
-  await expect(githubLink).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.locator('.print-footer a[href="https://paoloros.github.io/curriculum-vitae/"]')).toHaveCount(1);
 });
 
 test("annex pages do not display a subtitle", async ({ page }) => {

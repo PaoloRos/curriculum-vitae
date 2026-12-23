@@ -10,6 +10,10 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const site = loadSite();
 const cv = loadAllCv()[locale];
+const profiles = [
+  { label: "GitHub", url: site.github_url, text: site.github_username, icon: "/github-mark.png" },
+  { label: "LinkedIn", url: site.linkedin_url, text: site.name, icon: "/linkedin-mark.svg" }
+];
 const annexNumber = new Map(cv.annexes.map((annex) => [annex.id, annex.number]));
 const indexedSections = cv.sections.map((section, index) => ({ section, index }));
 const secondColumnStart = indexedSections.findIndex(({ section }) => section.id === "sport");
@@ -31,22 +35,36 @@ const sectionColumns = [indexedSections.slice(0, secondColumnStart), indexedSect
         <div class="portrait-accent" aria-hidden="true"></div>
         <img class="portrait" src={withBase(site.photo)} width="640" height="614" alt="" />
       </figure>
-      <dl class="identity-card" aria-label={cv.labels.profile}>
-        <div><dt>{cv.labels.birth_year}</dt><dd>{site.birth_year}</dd></div>
-        <div><dt>{cv.labels.location}</dt><dd>{cv.identity.location}</dd></div>
-        <div><dt>{cv.labels.nationality}</dt><dd>{cv.identity.nationality}</dd></div>
-        <div><dt>{cv.labels.mother_tongue}</dt><dd>{cv.identity.mother_tongue}</dd></div>
-        <div class="identity-email"><dt>{cv.labels.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div class="identity-github">
-          <dt>GitHub</dt>
-          <dd>
-            <a class="github-link" href={site.github_url} target="_blank" rel="noopener noreferrer">
-              <img src={withBase("/github-mark.png")} width="16" height="16" alt="" />
-              <span>{site.github_username}</span>
-            </a>
-          </dd>
-        </div>
-      </dl>
+      <div class="identity-card">
+        <dl class="identity-details" aria-label={cv.labels.profile}>
+          <div><dt>{cv.labels.birth_year}</dt><dd>{site.birth_year}</dd></div>
+          <div><dt>{cv.labels.location}</dt><dd>{cv.identity.location}</dd></div>
+          <div><dt>{cv.labels.nationality}</dt><dd>{cv.identity.nationality}</dd></div>
+          <div><dt>{cv.labels.mother_tongue}</dt><dd>{cv.identity.mother_tongue}</dd></div>
+        </dl>
+        <dl class="identity-contacts" aria-label={cv.labels.contacts}>
+          <div class="identity-email">
+            <dt>{cv.labels.email}</dt>
+            <dd>
+              <a href={`mailto:${site.email}`}>
+                <img src={withBase("/mail.svg")} width="16" height="16" alt="" />
+                <span>{site.email}</span>
+              </a>
+            </dd>
+          </div>
+          {profiles.map(({ label, url, text, icon }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} – ${text}`}>
+                  <img src={withBase(icon)} width="16" height="16" alt="" />
+                  <span>{text}</span>
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <nav class="section-index shell" aria-labelledby="contents-title">

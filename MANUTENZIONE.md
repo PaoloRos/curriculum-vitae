@@ -21,7 +21,7 @@ I contenuti sono in tre file YAML:
 
 Ogni modifica sostanziale deve essere riportata in tutti e tre i file. Gli identificatori `id` delle sezioni e degli annessi devono rimanere uguali nelle tre lingue; i controlli automatici segnalano eventuali differenze.
 
-I dati comuni sono in `src/content/site.yml`: nome, email, profilo GitHub, anno di nascita, data dell’ultimo aggiornamento, fotografia e indirizzo del sito. Per cambiare il profilo GitHub, aggiornare insieme `github_url` e `github_username`; la modifica comparirà nel sito e nei tre PDF alla build successiva.
+I dati comuni sono in `src/content/site.yml` e comprendono nome, email, profili GitHub e LinkedIn, anno di nascita, data dell’ultimo aggiornamento, fotografia e indirizzo del sito. Per cambiare il profilo GitHub, aggiorna insieme `github_url` e `github_username`. Per il profilo LinkedIn, modifica `linkedin_url`. Il link al post su MASSMa resta in `links.massma-linkedin`.
 
 ## 3. Esempio di modifica
 
@@ -131,7 +131,7 @@ Il comando si interrompe se:
 
 - `private/contact.yml` manca o il numero non è valido;
 - la cartella `private/` non risulta ignorata da Git;
-- i dati personali non stanno più su una sola riga;
+- i contatti non stanno più su una sola riga;
 - un PDF supera le due pagine, oppure non mostra il numero esattamente una volta come link;
 - il numero compare in un file pubblicabile.
 
