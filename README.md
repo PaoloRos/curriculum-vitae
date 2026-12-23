@@ -2,6 +2,8 @@
 
 Sito statico multilingue pubblicato come progetto GitHub Pages all’indirizzo `https://paoloros.github.io/curriculum-vitae/`. Contiene il curriculum in italiano, inglese e tedesco, sette annessi online e tre CV in PDF generati automaticamente dagli stessi contenuti.
 
+Il sito è stato sviluppato con l’assistenza dell’intelligenza artificiale (AI).
+
 ## Comandi principali
 
 ```sh
