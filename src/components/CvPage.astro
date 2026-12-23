@@ -72,7 +72,12 @@ const sectionColumns = [indexedSections.slice(0, secondColumnStart), indexedSect
                   <article class="entry">
                     <header>
                       <h3>{entry.heading}</h3>
-                      {entry.meta && <p class="entry-meta">{entry.meta}</p>}
+                      {(entry.meta || entry.link) && (
+                        <p class="entry-meta">
+                          {entry.meta}
+                          {entry.link && <a href={site.links[entry.link.id]}>{entry.link.label}</a>}
+                        </p>
+                      )}
                     </header>
                     {entry.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
                     {entry.bullets && <ul>{entry.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}

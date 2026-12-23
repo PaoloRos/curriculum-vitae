@@ -57,6 +57,39 @@ for (const pageCase of mainPages) {
       expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
     });
   }
+
+  test(`${pageCase.lang} MASSMa project links to the post, photos and certificates`, async ({ page }) => {
+    await page.goto(pageCase.route);
+    const project = page.locator("#progetti-formativi .entry").filter({ hasText: "ECIU MASSMa" });
+    await expect(project.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://lnkd.in/p/dU3nrGGB");
+    const target = `${pageCase.annexes}#eciu-massma`;
+    await project.locator(`a[href="${target}"]`).click();
+    await expect(page).toHaveURL(target);
+    const annex = page.locator("#eciu-massma");
+    await expect(annex.locator(".annex-number")).toHaveText("08");
+    await expect(annex.locator('a[href^="https://engage.eciu.eu/learning-opportunity/"]')).toHaveCount(3);
+    const photos = annex.getByRole("img");
+    await expect(photos).toHaveCount(2);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect(photo).toHaveAccessibleName(/.+/);
+      await expect.poll(() => photo.evaluate((img) => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
+    }
+    const downloads = annex.locator("a[download]");
+    await expect(downloads).toHaveCount(2);
+    for (const filename of ["massma-module.pdf", "massma-toulouse.pdf"]) {
+      const link = annex.locator(`a[download][href="${basePath}/massma/${filename}"]`);
+      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+      expect(download.suggestedFilename()).toBe(filename);
+      expect(await download.failure()).toBeNull();
+    }
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.filter((violation) => ["serious", "critical"].includes(violation.impact ?? ""))).toEqual([]);
+  });
 }
 
 test("language switcher preserves page context", async ({ page }) => {
@@ -91,6 +124,6 @@ test("published contact information contains email but no phone link", async ({ 
 test("annex pages do not display a subtitle", async ({ page }) => {
   await page.goto(`${basePath}/annessi/`);
   await expect(page.locator(".annex-hero > p:not(.eyebrow)")).toHaveCount(0);
-  await expect(page.locator(".annex")).toHaveCount(6);
+  await expect(page.locator(".annex")).toHaveCount(7);
   await expect(page.locator("#corsi-vvff")).toHaveCount(0);
 });

@@ -63,6 +63,12 @@ sections:
   - id: progetti-formativi
     title: Educational projects
     entries:
+      - heading: ECIU MASSMa — IIoT in CNC machining
+        meta: INSA Toulouse · UniTrento · 2026–2027
+        link: { id: massma-linkedin, label: LinkedIn post }
+        paragraphs:
+          - A micro-module on process monitoring was followed by an energy efficiency challenge that included a week on site in Toulouse. A machine learning module is planned for spring 2027.
+        annex_ids: [eciu-massma]
       - heading: Learning in Plurality — Lernen in der Vielfalt
         meta: Erasmus+ · 2017–2020
         paragraphs:
@@ -148,3 +154,29 @@ annexes:
     title: Language certification
     paragraphs:
       - B2 level in specialised English certified by the University of Trento Language Centre.
+  - id: eciu-massma
+    number: 8
+    title: ECIU MASSMa — A week in Toulouse
+    paragraphs:
+      - The week at INSA Toulouse (30 November–4 December 2026) focused on collecting data from a CNC machine and using edge processing to identify potential energy savings.
+      - The most valuable part of the teamwork was comparing how students from different academic backgrounds in Europe and beyond approached the same problem.
+    photos:
+      - src: /massma/workpiece.jpg
+        width: 1440
+        height: 720
+        alt: Metal part with two holes and milling marks along its profile.
+        caption: Machined workpiece
+      - src: /massma/cnc.jpg
+        width: 900
+        height: 900
+        alt: Spindle and rotary table with the workpiece clamped in a vice.
+        caption: Five-axis CNC machining centre
+    links:
+      - id: massma-monitoring
+        label: Micro-module on CNC process monitoring
+        pdf: { src: /massma/massma-module.pdf, label: Micro-module certificate }
+      - id: massma-challenge
+        label: Energy efficiency challenge
+        pdf: { src: /massma/massma-toulouse.pdf, label: Certificate of attendance in Toulouse }
+      - id: massma-ml
+        label: Machine learning for process data · UniTrento, spring 2027

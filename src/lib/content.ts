@@ -27,9 +27,15 @@ const labelsSchema = z.object({
   annexes_intro: z.string().min(1)
 });
 
+const linkSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1)
+});
+
 const entrySchema = z.object({
   heading: z.string().min(1),
   meta: z.string().min(1).optional(),
+  link: linkSchema.optional(),
   paragraphs: z.array(z.string().min(1)).optional(),
   bullets: z.array(z.string().min(1)).optional(),
   annex_ids: z.array(z.string().min(1)).optional()
@@ -48,7 +54,20 @@ const annexSchema = z.object({
   number: z.number().int().positive(),
   title: z.string().min(1),
   paragraphs: z.array(z.string().min(1)).min(1),
-  bullets: z.array(z.string().min(1)).optional()
+  bullets: z.array(z.string().min(1)).optional(),
+  photos: z.array(z.object({
+    src: z.string().regex(/^\/[a-z0-9/_-]+\.jpg$/i),
+    width: z.int().positive(),
+    height: z.int().positive(),
+    alt: z.string().min(1),
+    caption: z.string().min(1)
+  })).min(1).optional(),
+  links: z.array(linkSchema.extend({
+    pdf: z.object({
+      src: z.string().regex(/^\/[a-z0-9/_-]+\.pdf$/i),
+      label: z.string().min(1)
+    }).optional()
+  })).min(1).optional()
 });
 
 export const cvSchema = z.object({
@@ -74,7 +93,8 @@ export const siteSchema = z.object({
   birth_year: z.number().int().min(1900).max(2100),
   last_updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   photo: z.string().startsWith("/"),
-  site_url: z.url()
+  site_url: z.url(),
+  links: z.record(z.string().min(1), z.url({ protocol: /^https$/ }))
 });
 
 export type CvContent = z.infer<typeof cvSchema>;
@@ -104,6 +124,7 @@ export function loadAllCv(): Record<Locale, CvContent> {
 
 export function validateAlignedContent(all: Record<Locale, CvContent>): void {
   const canonical = all.it;
+  const { links } = loadSite();
   const sectionIds = canonical.sections.map(({ id }) => id).join("|");
   const annexIds = canonical.annexes.map(({ id }) => id).join("|");
   const annexNumbers = canonical.annexes.map(({ number }) => number).join("|");
@@ -121,8 +142,15 @@ export function validateAlignedContent(all: Record<Locale, CvContent>): void {
     }
 
     const knownAnnexes = new Set(cv.annexes.map(({ id }) => id));
+    const checkLink = (id: string) => {
+      if (!Object.hasOwn(links, id)) throw new Error(`${locale}.yml references unknown link '${id}'`);
+    };
+    for (const annex of cv.annexes) {
+      for (const link of annex.links ?? []) checkLink(link.id);
+    }
     for (const section of cv.sections) {
       for (const entry of section.entries) {
+        if (entry.link) checkLink(entry.link.id);
         for (const annexId of entry.annex_ids ?? []) {
           if (!knownAnnexes.has(annexId)) {
             throw new Error(`${locale}.yml references unknown annex '${annexId}'`);

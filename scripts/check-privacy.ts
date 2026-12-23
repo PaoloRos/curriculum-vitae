@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadSite } from "../src/lib/content.ts";
+import { inspectPdf } from "./pdf-inspect.ts";
 
 const root = process.cwd();
 const publicSources = ["src", "public"];
@@ -31,12 +32,24 @@ for (const base of publicSources) {
 const site = loadSite();
 if (!/^\d{4}$/.test(String(site.birth_year))) throw new Error("Birth information must contain only a year");
 
-const photoPath = path.join(root, "public", "photo-paolo-rossi.jpg");
-if (!fs.existsSync(photoPath)) throw new Error("Sanitised public photo is missing");
-const photoText = fs.readFileSync(photoPath).toString("latin1");
-for (const marker of ["Exif", "DateTimeOriginal", "GPSLatitude", "GPSLongitude", "xmpmeta"]) {
-  if (photoText.includes(marker)) throw new Error(`Public photo still contains metadata marker '${marker}'`);
+const publicDir = path.join(root, "public");
+if (!fs.existsSync(path.join(publicDir, site.photo))) throw new Error("Sanitised public photo is missing");
+for (const file of filesBelow(publicDir)) {
+  const relative = path.relative(root, file);
+  if (/\.jpe?g$/i.test(file)) {
+    const photo = fs.readFileSync(file).toString("latin1");
+    for (const marker of ["Exif", "DateTimeOriginal", "GPSLatitude", "GPSLongitude", "xmpmeta", "http://ns.adobe.com/xap/"]) {
+      if (photo.includes(marker)) throw new Error(`${relative} still contains metadata marker '${marker}'`);
+    }
+  }
+  if (/\.pdf$/i.test(file)) {
+    const { text, linkTargets } = await inspectPdf(file);
+    const birthDate = /(?:date of birth|data di nascita|geburtsdatum)\s*:?\s*\d/i;
+    if (birthDate.test(text) || postalCode.test(text) || phoneLike.test(text) || linkTargets.some(url => url.startsWith("tel:"))) {
+      throw new Error(`Check redactions in ${relative}`);
+    }
+  }
 }
 
 console.log("✓ Public sources contain only the approved contact and identity fields");
-console.log("✓ Public photograph contains no EXIF, GPS or XMP markers");
+console.log("✓ Public JPEG metadata and PDF text checks passed");

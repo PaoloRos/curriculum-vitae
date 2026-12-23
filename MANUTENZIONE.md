@@ -57,6 +57,12 @@ annex_ids: [certificazione-linguistica]
 
 Il collegamento viene nascosto automaticamente nei PDF.
 
+I link esterni delle voci e degli annessi si definiscono una sola volta in `links` in `src/content/site.yml`. Nei tre file del CV, `link` associa l’ID a un’etichetta tradotta e resta cliccabile anche nel CV in PDF.
+
+Per foto e documenti segui l’esempio di `eciu-massma` (annesso 8). In `photos` indica il percorso, le dimensioni in pixel, il testo alternativo e la didascalia. In `links` puoi affiancare a ogni attività un download `pdf`. I percorsi locali partono da `/` e sono relativi a `public/`.
+
+Prima di inserire gli allegati in `public/`, rimuovi i metadati dalle foto e oscura in modo irreversibile i dati riservati nelle copie dei PDF. Verifica sia la pagina visibile sia il testo estraibile. Il controllo automatico non riconosce i dati nelle scansioni.
+
 ## 5. Sostituire la fotografia
 
 Non copiare direttamente nel sito una fotografia proveniente dal telefono o dal documento Pages: potrebbe contenere data, posizione o informazioni sul dispositivo.

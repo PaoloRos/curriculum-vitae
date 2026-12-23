@@ -64,6 +64,12 @@ sections:
   - id: progetti-formativi
     title: Progetti formativi
     entries:
+      - heading: ECIU MASSMa — IIoT nelle lavorazioni CNC
+        meta: INSA Toulouse · UniTrento · 2026–2027
+        link: { id: massma-linkedin, label: Post su LinkedIn }
+        paragraphs:
+          - Al micro-modulo sul monitoraggio dei processi è seguita una challenge sull’efficienza energetica con una settimana in presenza a Tolosa. Per la primavera 2027 è previsto un modulo di machine learning.
+        annex_ids: [eciu-massma]
       - heading: Learning in Plurality — Lernen in der Vielfalt
         meta: Erasmus+ · 2017–2020
         paragraphs:
@@ -149,3 +155,29 @@ annexes:
     title: Certificazione linguistica
     paragraphs:
       - Livello B2 di inglese specialistico certificato dal Centro Linguistico di Ateneo dell’Università di Trento.
+  - id: eciu-massma
+    number: 8
+    title: ECIU MASSMa — Una settimana a Tolosa
+    paragraphs:
+      - Dal 30 novembre al 4 dicembre 2026, all’INSA Toulouse, si sono acquisiti ed elaborati localmente (edge processing) i dati di una macchina CNC per individuare possibili risparmi energetici.
+      - L’aspetto più formativo è stato lavorare con studenti europei ed extraeuropei di diverse discipline e confrontare i metodi usati per affrontare lo stesso problema.
+    photos:
+      - src: /massma/workpiece.jpg
+        width: 1440
+        height: 720
+        alt: Pezzo metallico con due fori e tracce di fresatura lungo il profilo.
+        caption: Pezzo lavorato
+      - src: /massma/cnc.jpg
+        width: 900
+        height: 900
+        alt: Mandrino e tavola rotante con il pezzo serrato nella morsa.
+        caption: Centro di lavoro CNC a 5 assi
+    links:
+      - id: massma-monitoring
+        label: Micro-modulo sul monitoraggio CNC
+        pdf: { src: /massma/massma-module.pdf, label: Attestato del micro-modulo }
+      - id: massma-challenge
+        label: Challenge sull’efficienza energetica
+        pdf: { src: /massma/massma-toulouse.pdf, label: Attestato di presenza a Tolosa }
+      - id: massma-ml
+        label: Machine learning per i dati di processo · UniTrento, primavera 2027

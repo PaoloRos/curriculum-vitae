@@ -24,6 +24,11 @@ for (const [locale, fileName] of Object.entries(pdfFiles) as [Locale, string][])
   if (!linkTargets.some((target) => new URL(target).href === expectedGithubUrl)) {
     throw new Error(`${fileName} does not contain a clickable GitHub link`);
   }
+  for (const entry of all[locale].sections.flatMap((section) => section.entries)) {
+    if (entry.link && !linkTargets.includes(site.links[entry.link.id])) {
+      throw new Error(`${fileName} is missing the link for '${entry.link.id}'`);
+    }
+  }
   if (normalizedText.includes(all[locale].labels.annexes_intro)) throw new Error(`${fileName} unexpectedly contains annex content`);
   if (/\+\d[\d .()-]{7,}\d/.test(normalizedText)) throw new Error(`${fileName} contains a phone-like value`);
   if (linkTargets.some((target) => target.startsWith("tel:"))) throw new Error(`${fileName} contains a telephone link`);

@@ -1,7 +1,7 @@
 ---
 import type { Locale } from "../lib/content";
 import { loadAllCv, loadSite } from "../lib/content";
-import { routes } from "../lib/routes";
+import { routes, withBase } from "../lib/routes";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
@@ -36,6 +36,31 @@ const title = `${cv.labels.annexes} — ${site.name}`;
             <h2>{annex.title}</h2>
             {annex.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
             {annex.bullets && <ul>{annex.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
+            {annex.photos && (
+              <div class="annex-photos">
+                {annex.photos.map((photo) => (
+                  <figure>
+                    <img src={withBase(photo.src)} width={photo.width} height={photo.height}
+                      alt={photo.alt} loading="lazy" decoding="async" />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+            {annex.links && (
+              <ul class="annex-resources">
+                {annex.links.map((link) => (
+                  <li>
+                    <a href={site.links[link.id]}>{link.label}<span aria-hidden="true"> ↗</span></a>
+                    {link.pdf && (
+                      <a href={withBase(link.pdf.src)} download>
+                        <span aria-hidden="true">↓ </span>{link.pdf.label} (PDF)
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
             <a class="back-link" href={routes[locale].cv}>← {cv.labels.back_to_cv}</a>
           </div>
         </article>

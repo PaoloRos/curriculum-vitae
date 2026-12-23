@@ -63,6 +63,12 @@ sections:
   - id: progetti-formativi
     title: Bildungsprojekte
     entries:
+      - heading: ECIU MASSMa — IIoT in der CNC-Bearbeitung
+        meta: INSA Toulouse · UniTrento · 2026–2027
+        link: { id: massma-linkedin, label: LinkedIn-Beitrag }
+        paragraphs:
+          - Auf das Mikromodul zur Prozessüberwachung folgte eine Challenge zur Energieeffizienz mit einer Präsenzwoche in Toulouse. Für das Frühjahr 2027 ist ein Modul zum maschinellen Lernen geplant.
+        annex_ids: [eciu-massma]
       - heading: Learning in Plurality — Lernen in der Vielfalt
         meta: Erasmus+ · 2017–2020
         paragraphs:
@@ -148,3 +154,29 @@ annexes:
     title: Sprachzertifizierung
     paragraphs:
       - Vom Sprachenzentrum der Universität Trient zertifiziertes Niveau B2 in Fachenglisch.
+  - id: eciu-massma
+    number: 8
+    title: ECIU MASSMa — Eine Woche in Toulouse
+    paragraphs:
+      - Vom 30. November bis 4. Dezember 2026 wurden am INSA Toulouse Prozessdaten einer CNC-Maschine erfasst und vor Ort verarbeitet (Edge Processing), um Möglichkeiten zur Energieeinsparung zu ermitteln.
+      - Besonders lehrreich war der Vergleich der Arbeitsweisen im Team. Studierende verschiedener Fachrichtungen aus Europa und anderen Teilen der Welt gingen dieselbe Aufgabe unterschiedlich an.
+    photos:
+      - src: /massma/workpiece.jpg
+        width: 1440
+        height: 720
+        alt: Metallteil mit zwei Bohrungen und Frässpuren entlang der Kontur.
+        caption: Bearbeitetes Werkstück
+      - src: /massma/cnc.jpg
+        width: 900
+        height: 900
+        alt: Spindel und Drehtisch mit einem im Schraubstock eingespannten Werkstück.
+        caption: 5-Achs-CNC-Bearbeitungszentrum
+    links:
+      - id: massma-monitoring
+        label: Mikromodul zur CNC-Prozessüberwachung
+        pdf: { src: /massma/massma-module.pdf, label: Zertifikat für das Mikromodul }
+      - id: massma-challenge
+        label: Challenge zur Energieeffizienz
+        pdf: { src: /massma/massma-toulouse.pdf, label: Teilnahmebescheinigung für Toulouse }
+      - id: massma-ml
+        label: Maschinelles Lernen für Prozessdaten · UniTrento, Frühjahr 2027
