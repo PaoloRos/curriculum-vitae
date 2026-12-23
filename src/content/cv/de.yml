@@ -175,9 +175,7 @@ annexes:
     links:
       - id: massma-monitoring
         label: Mikromodul zur CNC-Prozessüberwachung
-        pdf: { src: /massma/massma-module.pdf, label: Zertifikat für das Mikromodul }
       - id: massma-challenge
         label: Challenge zur Energieeffizienz
-        pdf: { src: /massma/massma-toulouse.pdf, label: Teilnahmebescheinigung für Toulouse }
       - id: massma-ml
         label: Maschinelles Lernen für Prozessdaten · UniTrento, Frühjahr 2027

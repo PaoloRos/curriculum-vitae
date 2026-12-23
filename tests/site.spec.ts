@@ -89,7 +89,7 @@ for (const pageCase of mainPages) {
     await expect(page.locator('.print-footer a[href="https://paoloros.github.io/curriculum-vitae/"]')).toHaveCount(1);
   });
 
-  test(`${pageCase.lang} MASSMa project links to the post, photos and certificates`, async ({ page }) => {
+  test(`${pageCase.lang} MASSMa shows the post, photos and ECIU links without downloads`, async ({ page }) => {
     await page.goto(pageCase.route);
     const project = page.locator("#progetti-formativi .entry").filter({ hasText: "ECIU MASSMa" });
     await expect(project.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://lnkd.in/p/dU3nrGGB");
@@ -106,14 +106,7 @@ for (const pageCase of mainPages) {
       await expect(photo).toHaveAccessibleName(/.+/);
       await expect.poll(() => photo.evaluate((img) => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
     }
-    const downloads = annex.locator("a[download]");
-    await expect(downloads).toHaveCount(2);
-    for (const filename of ["massma-module.pdf", "massma-toulouse.pdf"]) {
-      const link = annex.locator(`a[download][href="${basePath}/massma/${filename}"]`);
-      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-      expect(download.suggestedFilename()).toBe(filename);
-      expect(await download.failure()).toBeNull();
-    }
+    await expect(annex.locator('a[download], a[href$=".pdf" i]')).toHaveCount(0);
     for (const width of [320, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -122,6 +115,13 @@ for (const pageCase of mainPages) {
     expect(results.violations.filter((violation) => ["serious", "critical"].includes(violation.impact ?? ""))).toEqual([]);
   });
 }
+
+test("MASSMa certificates are unavailable at their former public URLs", async ({ request }) => {
+  for (const filename of ["massma-module.pdf", "massma-toulouse.pdf"]) {
+    const response = await request.get(`${basePath}/massma/${filename}`);
+    expect(response.status()).toBe(404);
+  }
+});
 
 test("language switcher preserves page context", async ({ page }) => {
   await page.goto(`${basePath}/annessi/`);

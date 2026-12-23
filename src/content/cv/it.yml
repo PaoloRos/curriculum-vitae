@@ -176,9 +176,7 @@ annexes:
     links:
       - id: massma-monitoring
         label: Micro-modulo sul monitoraggio CNC
-        pdf: { src: /massma/massma-module.pdf, label: Attestato del micro-modulo }
       - id: massma-challenge
         label: Challenge sull’efficienza energetica
-        pdf: { src: /massma/massma-toulouse.pdf, label: Attestato di presenza a Tolosa }
       - id: massma-ml
         label: Machine learning per i dati di processo · UniTrento, primavera 2027

@@ -26,4 +26,4 @@ I documenti Pages e Markdown originari e la fotografia non ripulita sono esclusi
 
 L’unica eccezione è il numero di telefono, ammesso **solo** nei PDF generati in locale con `npm run pdf:private`. Il numero sta in `private/contact.yml` e i PDF in `private/pdf/`: l’intera cartella `private/` è ignorata da Git, non viene letta da Astro e non arriva mai in `dist/`, su GitHub o su GitHub Pages. Il PDF scaricabile dal sito resta senza numero. `npm run check` e `npm run build` segnalano un errore se il numero compare in un file pubblicabile.
 
-L’annesso 8 contiene due fotografie senza metadati e due copie oscurate degli attestati MASSMa. Gli originali e il transcript restano fuori dal repository.
+L’annesso 8 contiene due fotografie senza metadati e i link alle tre attività ECIU del percorso MASSMa.
